@@ -21,3 +21,10 @@ spec:
               value: "sqlite:////tmp/app.db"
           ports:
             - containerPort: 3000
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+            limits:
+              cpu: "400m"
+              memory: "512Mi"
