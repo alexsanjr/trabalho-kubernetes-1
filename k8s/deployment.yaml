@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aluno-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: aluno-api
+  template:
+    metadata:
+      labels:
+        app: aluno-api
+    spec:
+      containers:
+        - name: aluno-api
+          image: aluno-api:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: DATABASE_URL
+              value: "sqlite:////tmp/app.db"
+          ports:
+            - containerPort: 3000
